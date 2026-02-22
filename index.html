@@ -22,7 +22,7 @@
       esriConfig.apiKey = "AAPTxy8BH1VEsoebNVZXo8HurP99AuF0u6hFXE5XsMHKuzBSGN5LvVSYilawxafx85hn9PCGXebaJHWlitVBT5zeCUaAyEvqj1BxcDK_zJC-tVX6YCERGHXEpZz6YEPcefm_vmXsNbePUUZ7JAXpHdXjsnh5x7OFNgUY22Xi2rwI6cYzTClvMoxyiN9hd4ig364gzmVxs5mLuQQYqSwxcO8eUnY8D8k0W9Tj3o-WFWbJGlMs42rjT9Cgf1AsZxwet7SYAT1_FDERp6GX";
 
       const map = new Map({
-        basemap: "newspaper"
+        basemap: "national-geographic"
       });
 
       // to avoid rendering issues on linux environments, raster maps are easier to use
@@ -33,22 +33,17 @@
         container: "viewDiv"
       });
 
-// Adding in a widget that draws from a few specific raster and vector types
+      //adding in a widget that draws from a few specific raster types
       const basemapGallery = new BasemapGallery({
         view: view,
-        // Manually list the basemaps here
+        //manually list the raster maps here to prevent crashes
         source: [
-          Basemap.fromId("arcgis-midcentury"),
-          Basemap.fromId("arcgis-newspaper"),
-          Basemap.fromId("arcgis-human-geography-dark"),
-          Basemap.fromId("dark-gray-vector"),
-          Basemap.fromId("arcgis-nova"),
-          Basemap.fromId("arcgis-modern-antique"),
-          Basemap.fromId("arcgis-colored-pencil"),
           Basemap.fromId("national-geographic"),
+          Basemap.fromId("topo"),
+          Basemap.fromId("satellite"),
           Basemap.fromId("oceans"),
-          Basemap.fromId("terrain"),
-          Basemap.fromId("topographic")
+          Basemap.fromId("osm"),
+          Basemap.fromId("terrain")
         ]
       });
 
